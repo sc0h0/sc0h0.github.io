@@ -344,44 +344,27 @@ form details{margin:0}
 #scope-cost{margin:.38rem 0 0;line-height:1.45}
 #paid-scope{font-size:1rem}
 
-/* The signed-in label keeps the portrait and lettering together at every size. */
+/* The signed-in label echoes the bottle outline on the shop window. */
 @font-face{font-family:Lora;font-style:italic;font-weight:400 700;src:url('./italic.woff2') format('woff2');font-display:swap}
 .house-label{
-  --gilt:#edc58f;--size:3.55rem;
-  display:inline-flex;align-items:center;gap:0;position:relative;
-  text-align:left;white-space:nowrap;flex:none;border-radius:100px 10px 10px 100px
+  --gilt:#edc58f;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  position:relative;flex:none;white-space:nowrap;line-height:1;gap:.27rem;
+  height:3.9rem;padding:0 3.55rem 0 1.05rem
 }
-.house-label .cameo{position:relative;z-index:1;width:var(--size);height:var(--size);border-radius:50%;object-fit:cover;outline:1px solid var(--gilt);outline-offset:2px}
-.lettering{display:flex;flex-direction:column;position:relative;align-items:center;justify-content:center;line-height:1;gap:.27rem}
-.house-label .lettering{height:calc(var(--size) + 6px);margin-left:calc(-.5 * var(--size));padding:0 2.55rem 0 calc(.5 * var(--size) + .85rem)}
-.flourish{position:absolute;left:0;top:0;width:100%;height:100%;color:var(--gilt);opacity:.86;pointer-events:none}
-.label-name{font:600 italic 1.58rem/1.05 Lora,Georgia,serif;letter-spacing:-.04em;color:inherit}
+.flourish{position:absolute;inset:0;width:100%;height:100%;color:var(--gilt);opacity:.86;pointer-events:none}
+.label-name{font:600 italic 1.58rem/1.05 Lora,Georgia,serif;letter-spacing:-.04em}
 .signature{font:600 .75rem/1 DM,system-ui,sans-serif;letter-spacing:.13em;text-transform:uppercase;color:var(--gilt)}
-.label-dialog{--gilt:#894326;background:#fff7e8;width:min(92%,410px);color:var(--wine);padding:.58rem}
-.label-dialog .ib{position:absolute;top:1rem;right:1rem;z-index:1}
-.label-print{border:1px solid #cea67c;outline:1px solid #d9b28c;outline-offset:-5px;border-radius:13px;padding:2.25rem 1.2rem 1.8rem;text-align:center}
-.label-print .cameo{width:82%;max-width:272px;height:auto;border-radius:48% 48% 8px 8px;outline:1px solid #b58050;outline-offset:4px}
-.label-print h2{margin-top:1.25rem}
-.label-print .label-name{font-size:clamp(1.8rem,8vw,2.65rem)}
-.label-print .flourish{display:none}
-.label-print .signature{display:flex;align-items:center;gap:.75rem;font-size:.875rem;margin-top:.3rem}
-.label-print .signature:before,.label-print .signature:after{content:"";width:2rem;height:1px;background:#c39969}
 @media(max-width:860px){
-  .house-label{--size:2.72rem}
-  .house-label .lettering{padding:0 2.1rem 0 calc(.5 * var(--size) + .58rem);gap:.17rem}
-  .house-label .label-name{font-size:1.26rem}
-  .house-label .signature{letter-spacing:.09em}
+  .house-label{height:3.15rem;padding:0 2.9rem 0 .82rem;gap:.17rem}
+  .label-name{font-size:1.26rem}
+  .signature{letter-spacing:.09em}
 }
 @media(max-width:420px){
-  .house-label .lettering{padding-right:1.9rem}
-  .house-label .label-name{font-size:1.14rem}
-  .house-label .signature{letter-spacing:.05em}
-}
-@media(max-width:384px){
-  .navbtn{font-size:0;gap:0;width:44px}
+  .house-label{padding:0 2.6rem 0 .75rem}
+  .label-name{font-size:1.14rem}
+  .signature{letter-spacing:.05em}
 }
 @media(max-width:319px){
-  .house-label .flourish{display:none}
-  .house-label .lettering{padding-right:0}
-  .house-label{--size:2.35rem}
+  .house-label{padding:0}
+  .flourish{display:none}
 }
