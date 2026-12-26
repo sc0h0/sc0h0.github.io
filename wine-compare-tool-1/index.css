@@ -282,3 +282,32 @@ form details{margin:0}
  .refresh-tools .primary{width:100%}
  #manual-status .progress{margin-top:1rem}
 }
+
+/* Retailer choices stay compact until expanded on a phone. */
+#retailer-picker{border:1px solid #dcd5d3;border-radius:12px;min-width:0}
+#retailer-picker summary{list-style:none;display:flex;align-items:center;justify-content:space-between;padding:.76rem .88rem;font-size:.94rem;color:var(--ink)}
+#retailer-picker summary::-webkit-details-marker{display:none}
+#retailer-picker summary svg{width:17px;flex-shrink:0;color:var(--muted)}
+#retailer-picker[open] summary svg{transform:rotate(180deg)}
+#retailer-count{margin-left:.3rem;background:var(--blush);color:var(--wine);font-size:.8rem;padding:.14rem .45rem;border-radius:1rem}
+#selection-note,.discover small,.dan-note small,.source-report small{margin-top:.28rem;font-weight:400}
+.directory{padding:.1rem .85rem .85rem;color:var(--ink)}
+#retailer-search{font-size:1rem;height:42px}
+.choose-shops{display:flex;align-items:center;justify-content:space-between}
+.choose-shops button{font-size:.9rem;min-height:42px}
+#store-list{max-height:clamp(145px,29dvh,275px);overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;border-block:1px solid var(--rule)}
+#store-list label,.discover{min-height:47px;padding:.62rem .1rem;cursor:pointer}
+#store-list label{font-weight:500;gap:.55rem}
+#store-list label+label{border-top:1px solid var(--rule)}
+#store-list label span,.source-report small{overflow-wrap:anywhere}
+#store-list label small{flex-shrink:0;margin-left:auto;font-size:.74rem}
+#store-list>small,#source-help{padding-top:.55rem}
+.discover{align-items:start;padding-top:.95rem}
+.discover[hidden]{display:none}
+.dan-note{background:var(--paper);font-size:.9rem;border-radius:.7rem;border:1px solid var(--rule);padding:.85rem;margin:.75rem 0}
+.dan-note>div{display:flex;justify-content:space-between;gap:.35rem}
+.source-report{margin:.45rem 0 .8rem}
+.source-report summary{font-size:.89rem}
+#sunday input[type=checkbox],#retailer-picker input[type=checkbox]{width:19px;height:19px}
+#dan-date{font-weight:400;color:var(--muted);line-height:1.4;margin-top:.24rem}
+#dan-date:empty,#selection-note:empty{display:none}
