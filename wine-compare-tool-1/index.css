@@ -270,6 +270,11 @@ form details{margin:0}
 #manual-status .actions{display:flex;gap:.5rem}
 .refresh-one{margin-top:1rem}
 #targets{font-size:.94rem}
+#targets>div{display:flex;align-items:center;justify-content:space-between;gap:.25rem;flex-wrap:wrap}
+#selection-status{font-size:.85rem;color:var(--muted)}
+#selection-status.checked{font-weight:600;color:var(--green)}
+#selection-status.checked:before{content:'✓ ';font-weight:700}
+#reopen[hidden]{display:none}
 #targets small{margin:.35rem 0 0}
 #approval:empty{display:none}
 .spend{padding:.9rem 1rem;background:var(--paper);border:1px solid var(--rule);border-radius:.8rem;font-size:.91rem;margin-bottom:1rem}
