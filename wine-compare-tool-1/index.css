@@ -332,3 +332,11 @@ form details{margin:0}
 .branch-wine svg{color:var(--muted);width:15px}
 #dan-date{overflow-wrap:anywhere}
 @media(max-width:440px){.smith-link span+span{display:none}.smith-link{min-height:38px}.branch-location a{font-size:.9rem}}
+.vintage-filter{display:inline-flex;min-height:32px;padding:0 .2rem;text-decoration:underline;text-underline-offset:3px}
+.other-vintage{margin:1.1rem 0;padding:1rem;border:1px solid var(--rule);border-radius:14px}
+.other-vintage h4{margin-top:0}
+.vintage-price{display:flex;align-items:baseline;gap:.7rem}
+.vintage-price>.offer{min-width:0;flex:1;align-items:baseline}
+.vintage-price:last-child>.offer{border:0;padding-bottom:0}
+.offer>div{min-width:0;overflow-wrap:anywhere}
+.offer>b{white-space:nowrap}
