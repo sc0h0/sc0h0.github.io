@@ -311,3 +311,17 @@ form details{margin:0}
 #sunday input[type=checkbox],#retailer-picker input[type=checkbox]{width:19px;height:19px}
 #dan-date{font-weight:400;color:var(--muted);line-height:1.4;margin-top:.24rem}
 #dan-date:empty,#selection-note:empty{display:none}
+
+.smith-link{min-height:34px;gap:.4rem;font-size:.87rem;color:var(--wine);flex-wrap:wrap;justify-content:flex-start;text-align:left}
+.smith-link span+span{font-weight:500;color:var(--muted)}
+.smith-link>svg{width:16px}
+.smith-link:hover span:first-of-type{text-decoration:underline;text-underline-offset:3px}
+.branch-location{display:flex;align-items:center;gap:.65rem;font-size:.95rem}
+.branch-location a{text-align:left}
+.branch-wine{width:100%;justify-content:space-between;text-align:left;gap:.6rem;padding:.85rem .1rem;border-radius:0;border-bottom:1px solid var(--rule)}
+.branch-wine:last-of-type{margin-bottom:.9rem}
+.branch-wine small{font-weight:400;line-height:1.45;margin-top:.28rem}
+.branch-wine b{margin-left:auto;color:var(--wine);font-variant-numeric:tabular-nums}
+.branch-wine svg{color:var(--muted);width:15px}
+#dan-date{overflow-wrap:anywhere}
+@media(max-width:440px){.smith-link span+span{display:none}.smith-link{min-height:38px}.branch-location a{font-size:.9rem}}
