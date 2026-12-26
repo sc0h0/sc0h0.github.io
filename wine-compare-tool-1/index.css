@@ -275,6 +275,8 @@ form details{margin:0}
 #selection-status.checked{font-weight:600;color:var(--green)}
 #selection-status.checked:before{content:'✓ ';font-weight:700}
 #reopen[hidden]{display:none}
+.inventory-wait{font-size:.93rem;padding:.9rem 1rem;border:1px solid var(--rule);border-radius:.8rem;background:var(--paper)}
+.inventory-wait button{margin-top:.4rem}
 #targets small{margin:.35rem 0 0}
 #approval:empty{display:none}
 .spend{padding:.9rem 1rem;background:var(--paper);border:1px solid var(--rule);border-radius:.8rem;font-size:.91rem;margin-bottom:1rem}
