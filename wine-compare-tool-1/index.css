@@ -340,3 +340,6 @@ form details{margin:0}
 .vintage-price:last-child>.offer{border:0;padding-bottom:0}
 .offer>div{min-width:0;overflow-wrap:anywhere}
 .offer>b{white-space:nowrap}
+#scope-box{margin:.72rem 0 .55rem}
+#scope-cost{margin:.38rem 0 0;line-height:1.45}
+#paid-scope{font-size:1rem}
