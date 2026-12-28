@@ -3,7 +3,7 @@ const source = byId('source');
 const canvas = byId('canvas');
 const diagram = byId('diagram');
 const statusBox = byId('status');
-const example = `flowchart TD
+const example = `flowchart ${window.innerWidth < 550 ? "TD" : "LR"}
     A([Wake up]) --> B{Coffee?}
     B -->|Yes| C[Brew a cup]
     B -->|No| D[Make tea]
@@ -27,13 +27,13 @@ mermaid.initialize({
 let revision = 0, timer, zoom = 1, ratio, url;
 function resize() {
   if (diagram.hidden) return;
-  const width = Math.min(canvas.clientWidth - 48, (canvas.clientHeight - 48) * ratio);
+  const width = Math.min(canvas.clientWidth - 16, window.innerHeight * .65 * ratio, 850);
   diagram.width = Math.round(width * zoom);
   diagram.height = Math.round(width * zoom / ratio);
   canvas.scrollLeft = (canvas.scrollWidth - canvas.clientWidth) / 2;
   canvas.scrollTop = (canvas.scrollHeight - canvas.clientHeight) / 2;
 }
-new ResizeObserver(resize).observe(canvas);
+window.addEventListener('resize', resize);
 for (const button of document.querySelectorAll('#zoom button')) {
   button.onclick = () => {
     zoom = button.id === 'fit' ? 1 : Math.max(.25, Math.min(12, zoom * (button.id === 'plus' ? 1.3 : 1/1.3)));
@@ -48,7 +48,7 @@ function resetPreview() {
   statusBox.className = '';
   statusBox.textContent = '';
 }
-async function render() {
+function render() {
   const current = ++revision;
   clearTimeout(timer);
   resetPreview();
