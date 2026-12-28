@@ -1,0 +1,97 @@
+---
+layout: none
+title: "Mermaid viewer"
+permalink: /mermaid-viewer/
+excerpt: "I wanted to see my Mermaid diagrams without sharing them, so I built this."
+---
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'unsafe-inline'; img-src blob: data:; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>Mermaid viewer · Scott Horvath</title>
+<link rel="icon" href="data:,">
+<style>
+*{box-sizing:border-box}
+:root{--blue:#224ddb;--line:#d1d1ca;--paper:#f7f7f2;--dim:#595a56}
+body{margin:0;background:var(--paper);color:#191a18;font:16px/1.5 Arial,Helvetica,sans-serif}
+main{width:min(1300px,92%);margin:auto}
+nav,header,footer,.tools,.privacy,.group,a{display:flex;align-items:center;gap:12px}
+nav,header,footer,.tools{justify-content:space-between}
+nav{padding:22px 0;border-bottom:1px solid var(--line)}
+a{color:inherit;text-decoration:none}
+a:hover{text-decoration:underline}
+nav a:first-child{font-weight:bold;letter-spacing:-.5px}
+nav svg{width:31px;height:31px;color:var(--blue)}
+nav a:last-child,footer{font-size:14px;color:var(--dim)}
+header{margin:clamp(30px,5vh,68px) 0 30px;flex-wrap:wrap;gap:22px}
+h1{font-size:clamp(40px,6vw,86px);letter-spacing:-.075em;line-height:1;margin:0 0 15px}
+h1 span,.privacy{color:var(--blue)}
+p{margin:0;color:var(--dim)}
+.privacy{font-size:14px;line-height:1.45}
+.privacy svg{width:27px;flex:none}
+section{display:grid;grid-template-columns:39% 61%;border:1px solid #bcbeb7;border-radius:10px;background:white;overflow:hidden}
+article{min-width:0;display:flex;flex-direction:column}
+article+article{border-left:1px solid var(--line)}
+.tools{height:54px;padding:0 16px;border-bottom:1px solid var(--line)}
+h2,textarea,#status{font:14px/1.7 ui-monospace,Consolas,'Liberation Mono',monospace}
+h2{font-weight:bold;font-size:12px;letter-spacing:.09em;text-transform:uppercase}
+.group{gap:4px}
+button{border:0;padding:6px 9px;background:transparent;color:var(--blue);font:500 14px Arial;cursor:pointer;border-radius:5px}
+button:hover{background:#edf1ff}
+button:disabled{opacity:.4;cursor:default}
+textarea,#canvas{height:clamp(400px,55vh,790px)}
+textarea{width:100%;border:0;resize:none;padding:22px;color:#192c60;outline-offset:-3px}
+#canvas{overflow:auto;display:grid;background:radial-gradient(#dfe1e6 .85px,transparent 1px) center/17px 17px}
+#canvas>*{margin:auto}
+#diagram{display:block}
+#diagram[hidden]{display:none}
+#status{padding:24px;overflow-wrap:anywhere;white-space:pre-wrap;color:var(--dim)}
+#status:empty{display:none}
+#status.error{color:#962e18}
+#zoom button{font-size:20px;line-height:20px;color:#232527;min-width:32px}
+#zoom #fit{font-size:14px}
+footer{padding:16px 0 30px;flex-wrap:wrap}
+footer a{color:var(--blue)}
+@media(max-width:760px){
+section{display:block}article+article{border-left:0;border-top:1px solid var(--line)}
+textarea{height:205px;font-size:16px;padding:12px}#canvas{height:380px}
+.tools{padding:0 10px;height:46px}header{margin:24px 0;gap:14px}
+nav{padding:14px 0}p{font-size:15px}
+}
+</style>
+<script defer src="./mermaid-13.0.0.min.js"></script>
+<script defer src="./viewer.js"></script>
+</head>
+<body>
+<main>
+<nav>
+<a href="/"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M7 8v8h18v8M7 16v8"/><g fill="currentColor"><circle cx="7" cy="6" r="4"/><circle cx="7" cy="26" r="4"/><circle cx="25" cy="26" r="4"/></g></svg>Scott Horvath</a>
+<a href="/blog/">← All posts</a>
+</nav>
+<header>
+<div><h1>Mermaid viewer<span>.</span></h1>
+<p>I built this because I wanted to see my Mermaid diagrams without sharing them.</p></div>
+<div class="privacy"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="4" y="10" width="16" height="12" rx="2"/><path d="M7 10V7a5 5 0 0110 0v3m-5 5v3"/></svg>
+<div><strong>Your diagram stays in this tab.</strong><br>No uploads, saving or tracking.</div></div>
+</header>
+<section>
+<article>
+<div class="tools"><h2><label for="source">Source .mmd</label></h2>
+<div class="group"><button id="example">Example</button><button id="clear">Clear</button></div></div>
+<textarea id="source" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" placeholder="Paste Mermaid code here…" wrap="off"></textarea>
+</article>
+<article>
+<div class="tools"><h2>Preview</h2><div class="group" id="zoom">
+<button id="minus" aria-label="Zoom out">−</button><button id="fit">Fit</button><button id="plus" aria-label="Zoom in">+</button>
+</div></div>
+<div id="canvas"><img hidden id="diagram" alt="Rendered Mermaid diagram"><div role="status" id="status"></div></div>
+</article>
+</section>
+<footer><span>Paste your Mermaid code to replace the example.</span>
+<a href="https://github.com/sc0h0/sc0h0.github.io/tree/main/mermaid-viewer">View source on GitHub</a></footer>
+</main>
+</body>
+</html>
