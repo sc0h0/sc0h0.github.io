@@ -3,12 +3,14 @@ const source = byId('source');
 const canvas = byId('canvas');
 const diagram = byId('diagram');
 const statusBox = byId('status');
-const example = `flowchart ${window.innerWidth < 550 ? "TD" : "LR"}
-    A([Wake up]) --> B{Coffee?}
-    B -->|Yes| C[Brew a cup]
-    B -->|No| D[Make tea]
-    C --> E([Start the day])
-    D --> E`;
+const example = `flowchart TD
+  A([Scott needs to view one diagram])
+  A --> B{Does this site keep a copy?}
+  B -->|Yes| C[Build a whole new website]
+  C --> D[Make the page shorter]
+  D --> E[Make the URL longer]
+  B -->|No| F([View the diagram])
+  E --> F`;
 
 mermaid.initialize({
   startOnLoad: false,
