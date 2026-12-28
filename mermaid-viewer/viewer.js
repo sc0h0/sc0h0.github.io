@@ -4,13 +4,13 @@ const canvas = byId('canvas');
 const diagram = byId('diagram');
 const statusBox = byId('status');
 const example = `flowchart TD
-  A([Scott books a refundable hotel room])
-  A --> B{Same room cheaper today?}
-  B -->|Yes| C[Rebook it and cancel the old booking]
-  B -->|No| D[Check again tomorrow]
-  C --> E{Happy with the price?}
-  E -->|No| D --> B
-  E -->|Yes| F([See if there are flights])`;
+  A([Which bike should Scott ride today?])
+  A --> B{Does BOM show more than a 0% chance of rain?}
+  B -->|No| R([Take the road bike])
+  B -->|Yes| W[Check WillyWeather]
+  W --> C{Any chance of rain?}
+  C -->|No| R
+  C -->|Yes| V([Take the belt-drive Wolverine])`;
 
 mermaid.initialize({
   startOnLoad: false,
