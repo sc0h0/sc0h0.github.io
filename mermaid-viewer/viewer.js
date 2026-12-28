@@ -4,13 +4,13 @@ const canvas = byId('canvas');
 const diagram = byId('diagram');
 const statusBox = byId('status');
 const example = `flowchart TD
-  A([Scott needs a bottle of wine])
-  A --> B[Plot dollars per bottle vs cents per Qantas point]
-  B --> C{Good deal?}
-  C -->|No| D[Wait for the dashboard to refresh]
-  D --> B
-  C -->|Yes| E[Someone asks if it tastes good]
-  E --> F([Add a column])`;
+  A([Scott books a refundable hotel room])
+  A --> B{Same room cheaper today?}
+  B -->|Yes| C[Rebook it and cancel the old booking]
+  B -->|No| D[Check again tomorrow]
+  C --> E{Happy with the price?}
+  E -->|No| D --> B
+  E -->|Yes| F([See if there are flights])`;
 
 mermaid.initialize({
   startOnLoad: false,
