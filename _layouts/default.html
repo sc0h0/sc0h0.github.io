@@ -37,6 +37,12 @@
 {% endif %}
 
 {% include head-custom.html %}
+{% if page.layout == "blog" %}
+<style>
+  .items-list li.one-liner { display: grid; grid-template-columns: 4.5em minmax(0, 1fr); overflow: visible; }
+  .items-list li.one-liner a { overflow-wrap: anywhere; }
+</style>
+{% endif %}
 
 </head>
 <body>
