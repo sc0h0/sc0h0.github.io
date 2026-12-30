@@ -106,11 +106,11 @@ def homepage():
         return 'unknown'
 
 
-def record():
+def record(force=False):
     now = datetime.now(ZoneInfo('Australia/Melbourne'))
     rows = json.loads(LOG.read_text()) if LOG.exists() else []
     today = now.date().isoformat()
-    if rows and rows[-1]['day'] == today and 'unknown' not in rows[-1].values():
+    if not force and rows and rows[-1]['day'] == today and 'unknown' not in rows[-1].values():
         print('Already checked', today)
         return
     row = dict(day=today, time=now.strftime('%H:%M'), site=homepage(), registry=registry())
@@ -155,4 +155,4 @@ def notify():
 
 
 if __name__ == '__main__':
-    notify() if sys.argv[1:] == ['--notify'] else record()
+    notify() if sys.argv[1:] == ['--notify'] else record(force=sys.argv[1:] == ['--refresh'])
