@@ -7,13 +7,13 @@ excerpt: "I’d quite like scotthorvath.com. Unfortunately so would Scott Horvat
 
 I’d quite like [scotthorvath.com](https://scotthorvath.com/). Unfortunately so would Scott Horvath.
 
-He’s a State Farm insurance agent in Windsor, Colorado. I’m the real Scott Horvath, obviously, which is why I’ve had to put my surname first.
+As of 30th December 2026 he’s a State Farm insurance agent in Windsor, Colorado, but who knows what he’ll be doing in five years’ time?
 
-I’ve borrowed [Simon Willison’s git scraping idea](https://simonwillison.net/2020/Oct/9/git-scraping/). Every morning I check whether his insurance page is still there and whether the .com is still registered.
+I’m the real Scott Horvath (please stand up), which is why I’ve had to put my surname first.
 
-They’re two different things. If his website goes down for ten minutes I’d rather not get my hopes up.
+I’ve borrowed [Simon Willison’s git scraping idea](https://simonwillison.net/2020/Oct/9/git-scraping/) and set up [GitHub Actions](https://github.com/sc0h0/sc0h0.github.io/actions/workflows/scott-watch.yml) to check every morning whether his insurance page is still there and add a row to the table below.
 
-If the registration disappears, [GitHub](https://github.com/sc0h0/sc0h0.github.io/actions/workflows/scott-watch.yml) will give me a nudge to check whether I can buy it.
+It also checks the .com registry and lets me know if it looks like the domain’s up for grabs, as I’d rather not get my hopes up every time his website goes down for ten minutes.
 
 Anyway, I’m hoping this ends up being a very short blog post.
 
